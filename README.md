@@ -245,6 +245,9 @@ The minimal usage for the module is as follows:
 ```hcl
 module "template" {
     source = "../.."
+
+    resource_group_name = "example-rg"
+    name                = "exampleWNTDacr"
 }
 ```
 ## Contributing

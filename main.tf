@@ -6,13 +6,13 @@
 
 resource "azurerm_container_registry" "this" {
   name                          = var.name
-  resource_group_name           = azurerm_resource_group.this.name
-  location                      = var.location != "" ? var.location : azurerm_resource_group.this.location
+  resource_group_name           = data.azurerm_resource_group.this.name
+  location                      = var.location != "" ? var.location : data.azurerm_resource_group.this.location
   sku                           = var.sku_name
   admin_enabled                 = var.admin_enabled
   public_network_access_enabled = var.public_network_access_enabled
   quarantine_policy_enabled     = var.quarantine_policy_enabled
-  retention_policy_in_days      = var.retention_policy_in_days
+  retention_policy_in_days      = var.sku_name == "Premium" ? var.retention_policy_in_days : null
   trust_policy_enabled          = var.trust_policy_enabled
   zone_redundancy_enabled       = var.zone_redundancy_enabled
   export_policy_enabled         = var.export_policy_enabled
