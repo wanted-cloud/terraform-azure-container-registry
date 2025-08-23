@@ -1,7 +1,7 @@
 <!-- BEGIN_TF_DOCS -->
-# wanted-cloud/terraform-module-template
+# wanted-cloud/terraform-azure-container-registry
 
-This repository represents a template for a Terraform building block module as we think it should be done, so it's for sure opinionated but in our eyes simple and powerful. Feel free to use or contribute.
+Terraform building block module for management of Azure Container Registry and related resources.
 
 ## Table of contents
 
@@ -15,19 +15,102 @@ This repository represents a template for a Terraform building block module as w
 
 ## Requirements
 
-No requirements.
+The following requirements are needed by this module:
+
+- <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) (>= 1.9)
+
+- <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) (>=4.20.0)
 
 ## Providers
 
-No providers.
+The following providers are used by this module:
+
+- <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) (>=4.20.0)
 
 ## Required Inputs
 
-No required inputs.
+The following input variables are required:
+
+### <a name="input_name"></a> [name](#input\_name)
+
+Description: Name of the Azure Container Registry service.
+
+Type: `string`
+
+### <a name="input_resource_group_name"></a> [resource\_group\_name](#input\_resource\_group\_name)
+
+Description: Name of the resource group in which the Azure Container Registry service will be created.
+
+Type: `string`
 
 ## Optional Inputs
 
 The following input variables are optional (have default values):
+
+### <a name="input_admin_enabled"></a> [admin\_enabled](#input\_admin\_enabled)
+
+Description: Whether to enable the admin user for the Azure Container Registry service.
+
+Type: `bool`
+
+Default: `false`
+
+### <a name="input_anonymous_pull_enabled"></a> [anonymous\_pull\_enabled](#input\_anonymous\_pull\_enabled)
+
+Description: Whether to enable anonymous pull for the Azure Container Registry service.
+
+Type: `bool`
+
+Default: `false`
+
+### <a name="input_data_endpoint_enabled"></a> [data\_endpoint\_enabled](#input\_data\_endpoint\_enabled)
+
+Description: Whether to enable data endpoint for the Azure Container Registry service.
+
+Type: `bool`
+
+Default: `false`
+
+### <a name="input_export_policy_enabled"></a> [export\_policy\_enabled](#input\_export\_policy\_enabled)
+
+Description: Whether to enable export policy for the Azure Container Registry service.
+
+Type: `bool`
+
+Default: `true`
+
+### <a name="input_geo_replications"></a> [geo\_replications](#input\_geo\_replications)
+
+Description: Geo-replication settings for the Azure Container Registry service.
+
+Type:
+
+```hcl
+list(object({
+    location                  = string
+    regional_endpoint_enabled = optional(bool, true)
+    zone_redundancy_enabled   = optional(bool, true)
+    tags                      = optional(map(string), {})
+  }))
+```
+
+Default: `[]`
+
+### <a name="input_identity_type"></a> [identity\_type](#input\_identity\_type)
+
+Description: Type of identity to use for the Azure service plan.
+
+Type: `string`
+
+Default: `""`
+
+### <a name="input_location"></a> [location](#input\_location)
+
+Description: Location of the resource group in which the Azure Container Registry service will be created, if not set it will be the same as the resource group.
+
+Type: `string`
+
+Default: `""`
 
 ### <a name="input_metadata"></a> [metadata](#input\_metadata)
 
@@ -55,13 +138,92 @@ object({
 
 Default: `{}`
 
+### <a name="input_network_rule_bypass_options"></a> [network\_rule\_bypass\_options](#input\_network\_rule\_bypass\_options)
+
+Description: Network rule bypass options for the Azure Container Registry service. Default is 'AzureServices'.
+
+Type: `string`
+
+Default: `"AzureServices"`
+
+### <a name="input_public_network_access_enabled"></a> [public\_network\_access\_enabled](#input\_public\_network\_access\_enabled)
+
+Description: Whether to enable public network access for the Azure Container Registry service.
+
+Type: `bool`
+
+Default: `false`
+
+### <a name="input_quarantine_policy_enabled"></a> [quarantine\_policy\_enabled](#input\_quarantine\_policy\_enabled)
+
+Description: Whether to enable quarantine policy for the Azure Container Registry service.
+
+Type: `bool`
+
+Default: `false`
+
+### <a name="input_retention_policy_in_days"></a> [retention\_policy\_in\_days](#input\_retention\_policy\_in\_days)
+
+Description: Retention policy in days for the Azure Container Registry service. Default is 30 days.
+
+Type: `number`
+
+Default: `7`
+
+### <a name="input_sku_name"></a> [sku\_name](#input\_sku\_name)
+
+Description: SKU name for the Azure Container Registry service. Default is 'Standard'.
+
+Type: `string`
+
+Default: `"Standard"`
+
+### <a name="input_tags"></a> [tags](#input\_tags)
+
+Description: Tags to be applied to the Azure Container Registry service.
+
+Type: `map(string)`
+
+Default: `{}`
+
+### <a name="input_trust_policy_enabled"></a> [trust\_policy\_enabled](#input\_trust\_policy\_enabled)
+
+Description: Whether to enable trust policy for the Azure Container Registry service.
+
+Type: `bool`
+
+Default: `false`
+
+### <a name="input_user_assigned_identity_ids"></a> [user\_assigned\_identity\_ids](#input\_user\_assigned\_identity\_ids)
+
+Description: List of user assigned identity IDs for the Azure service plan.
+
+Type: `list(string)`
+
+Default: `[]`
+
+### <a name="input_zone_redundancy_enabled"></a> [zone\_redundancy\_enabled](#input\_zone\_redundancy\_enabled)
+
+Description: Whether to enable zone redundancy for the Azure Container Registry service.
+
+Type: `bool`
+
+Default: `false`
+
 ## Outputs
 
-No outputs.
+The following outputs are exported:
+
+### <a name="output_registry"></a> [registry](#output\_registry)
+
+Description: The Azure Container Registry resource.
 
 ## Resources
 
-No resources.
+The following resources are used by this module:
+
+- [azurerm_container_registry.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/container_registry) (resource)
+- [azurerm_resource_group.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/resource_group) (data source)
 
 ## Usage
 
