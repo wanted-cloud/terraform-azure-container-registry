@@ -13,7 +13,6 @@ resource "azurerm_container_registry" "this" {
   public_network_access_enabled = var.public_network_access_enabled
   quarantine_policy_enabled     = var.quarantine_policy_enabled
   retention_policy_in_days      = var.sku_name == "Premium" ? var.retention_policy_in_days : null
-  trust_policy_enabled          = var.trust_policy_enabled
   zone_redundancy_enabled       = var.zone_redundancy_enabled
   export_policy_enabled         = var.export_policy_enabled
   anonymous_pull_enabled        = var.anonymous_pull_enabled
@@ -31,10 +30,10 @@ resource "azurerm_container_registry" "this" {
   dynamic "georeplications" {
     for_each = { for region in var.geo_replications : region.location => region }
     content {
-      location                  = georeplications.value.location
-      regional_endpoint_enabled = georeplications.value.regional_endpoint_enabled
-      zone_redundancy_enabled   = georeplications.value.zone_redundancy_enabled
-      tags                      = merge(local.metadata.tags, georeplications.value.tags)
+      location                        = georeplications.value.location
+      global_endpoint_routing_enabled = georeplications.value.global_endpoint_routing_enabled
+      zone_redundancy_enabled         = georeplications.value.zone_redundancy_enabled
+      tags                            = merge(local.metadata.tags, georeplications.value.tags)
     }
   }
 

@@ -97,10 +97,10 @@ variable "network_rule_bypass_options" {
 variable "geo_replications" {
   description = "Geo-replication settings for the Azure Container Registry service."
   type = list(object({
-    location                  = string
-    regional_endpoint_enabled = optional(bool, true)
-    zone_redundancy_enabled   = optional(bool, true)
-    tags                      = optional(map(string), {})
+    location                        = string
+    global_endpoint_routing_enabled = optional(bool, false)
+    zone_redundancy_enabled         = optional(bool, true)
+    tags                            = optional(map(string), {})
   }))
   default = []
 }
